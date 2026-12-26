@@ -1,0 +1,6 @@
+{
+  "selector": "ebl_core:mass_placeholder_block",
+  "properties": {
+    "sable:mass": 10.0
+  }
+}

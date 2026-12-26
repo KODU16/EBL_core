@@ -1,0 +1,127 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.140'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Build locally before deployment so an incomplete build cannot replace the instance artifact.
+tasks.named('jar', Jar).configure {
+    destinationDirectory = layout.buildDirectory.dir('libs')
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    // Uses the NeoForge 1.21.1 development runtime for compilation and IDE import.
+    version = neo_version
+
+    parchment {
+        minecraftVersion = parchment_minecraft_version
+        mappingsVersion = parchment_mappings_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', mod_id, '--all', '--output',
+                    file('src/generated/resources/').absolutePath, '--existing',
+                    file('src/main/resources/').absolutePath
+        }
+
+        configureEach {
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+}
+
+dependencies {
+    // Compile-only compatibility APIs; EBL supplies these mods at runtime.
+    compileOnly fileTree(dir: "libs", include: ["*.jar"])
+    // Resolve Create cannon superclass APIs without adding a runtime dependency.
+    compileOnly fileTree(dir: "../../EBL/.minecraft/versions/1.21.1-NeoForge_21.1.231/mods", include: ["create-*.jar", "ponder-*.jar", "registrate-*.jar"])
+    // Use the locally built GregTech artifact supplied beside this project.
+    implementation files('../GregTech-Modern-1.21/build/libs/gtceu-1.21.1-8.0.0.jar')
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    // Expands the project properties into the NeoForge metadata files.
+    def replaceProperties = [
+            minecraft_version_range: minecraft_version_range,
+            neo_version_range: neo_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: mod_id,
+            mod_name: mod_name,
+            mod_license: mod_license,
+            mod_version: mod_version,
+            mod_authors: mod_authors,
+            mod_description: mod_description,
+            gregtech_version_range: gregtech_version_range
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Guards the terminal from accidentally re-enabling Minecraft's full-screen blur post-process.
+tasks.register('verifyCrispTerminal') {
+    group = 'verification'
+    description = 'Checks that the data terminal uses only a transparent background overlay.'
+    doLast {
+        def terminal = file('src/main/java/com/ebl/core/client/terminal/TerminalScreen.java').text
+        if (!terminal.contains('renderTransparentBackground(graphics)')
+                || terminal.contains('.processBlurEffect(')) {
+            throw new GradleException('EBL data terminal must bypass the world blur shader')
+        }
+    }
+}
+
+// Keep newly added EBL inventory item sprites on Minecraft's native 16-pixel grid.
+tasks.register('verifyItemTextureDimensions') {
+    group = 'verification'
+    description = 'Checks that every EBL item sprite is exactly 16 x 16 pixels.'
+    doLast {
+        def directory = file('src/main/resources/assets/ebl_core/textures/item')
+        directory.eachFileRecurse { texture ->
+            if (!texture.isFile() || !texture.name.endsWith('.png')) return
+            def image = javax.imageio.ImageIO.read(texture)
+            if (image == null || image.width != 16 || image.height != 16) {
+                throw new GradleException("EBL item texture must be 16 x 16 pixels: ${texture}")
+            }
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyCrispTerminal'), tasks.named('verifyItemTextureDimensions')
+}

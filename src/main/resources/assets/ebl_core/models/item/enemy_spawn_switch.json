@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "ebl_core:item/enemy_spawn_enabled" },
+  "overrides": [
+    {
+      "predicate": { "ebl_core:spawn_paused": 1 },
+      "model": "ebl_core:item/enemy_spawn_switch_paused"
+    }
+  ]
+}

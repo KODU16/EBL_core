@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.ebl.core.mixin",
+  "plugin": "com.ebl.core.mixin.EBLCompatibilityPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["HomeRelayMixin", "CannonMagazineMixin", "CannonMagazineDualMixin", "CannonMagazineProjectileRackMixin", "CannonMagazineTorpedoTubeMixin", "CannonMagazineEntityMixin", "CannonMagazineDropMixin", "ArchitecturyNetworkRegistryMixin", "ExplosionAccessor", "SableSpawnerEnemyControlMixin", "SableSpawnerPlanetSpawnMixin",
+    "SableSpawnerPauseSpawnMixin", "SableSpawnerPauseProtectionMixin", "SableSpawnerPauseDeadlineMixin",
+    "BlockStateMapColorAccessor", "XaeroMapColorCompatMixin"],
+  "client": ["ReplayGtceuPreviewMixin", "ReplayCameraEntitySeatMixin", "ReplayRenderSeatCameraMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

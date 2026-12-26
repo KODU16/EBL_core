@@ -1,0 +1,64 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+description = '''${mod_description}'''
+
+# Optional ship-destruction integration, enabled only when all three mods exist.
+# Planet placement filtering is independently enabled with DeepSpace and Spawner.
+[[dependencies."${mod_id}"]]
+modId = "deepspace"
+type = "optional"
+versionRange = "[1.0.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "ebl_core.mixins.json"
+
+[[dependencies."${mod_id}"]]
+modId = "sablespawner"
+type = "optional"
+versionRange = "[1.0.8,1.1)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "createbigcannons"
+type = "optional"
+versionRange = "[5.11.6,6)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "sable"
+type = "optional"
+versionRange = "[2.0.3,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "gtceu"
+type = "required"
+versionRange = "${gregtech_version_range}"
+ordering = "AFTER"
+side = "BOTH"

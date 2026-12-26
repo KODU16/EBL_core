@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ebl_core:block/mass_placeholder_block"
+    }
+  }
+}

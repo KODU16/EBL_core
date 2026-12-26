@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "ebl_core:block/tier_5_mechanical_block" }
+  }
+}

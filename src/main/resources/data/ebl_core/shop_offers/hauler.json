@@ -1,0 +1,119 @@
+[
+  {
+    "id": "motor",
+    "input": "gtceu:lv_electric_motor",
+    "price": 1,
+    "output": "ebl_core:lv_ship_module",
+    "count": 1,
+    "stock": 12,
+    "level": 1
+  },
+  {
+    "id": "salvage",
+    "input": "gtceu:mv_electric_pump",
+    "price": 1,
+    "output": "ebl_core:mv_ship_module",
+    "count": 1,
+    "stock": 8,
+    "level": 1
+  },
+  {
+    "id": "recycle",
+    "input": "gtceu:hv_sensor",
+    "price": 1,
+    "output": "ebl_core:hv_ship_module",
+    "count": 1,
+    "stock": 6,
+    "level": 2
+  },
+  {
+    "id": "steel",
+    "input": "gtceu:steel_plate",
+    "price": 8,
+    "output": "ebl_core:lv_ship_module",
+    "count": 1,
+    "stock": 12,
+    "level": 1
+  },
+  {
+    "id": "gold",
+    "input": "minecraft:gold_ingot",
+    "price": 12,
+    "output": "ebl_core:lv_ship_module",
+    "count": 1,
+    "stock": 6,
+    "level": 1
+  },
+  {
+    "id": "food",
+    "input": "ebl_core:lv_ship_module",
+    "price": 1,
+    "output": "minecraft:golden_carrot",
+    "count": 16,
+    "stock": 8,
+    "level": 1
+  },
+  {
+    "id": "flight",
+    "input": "ebl_core:lv_ship_module",
+    "price": 1,
+    "output": "vsie:basic_thruster",
+    "count": 1,
+    "stock": 8,
+    "level": 1
+  },
+  {
+    "id": "battery",
+    "input": "ebl_core:lv_ship_module",
+    "price": 1,
+    "output": "vsie:small_energy_battery",
+    "count": 1,
+    "stock": 4,
+    "level": 1
+  },
+  {
+    "id": "module",
+    "input": "ebl_core:lv_ship_module",
+    "price": 3,
+    "output": "ebl_core:mv_ship_module",
+    "count": 1,
+    "stock": 12,
+    "level": 1
+  },
+  {
+    "id": "vector",
+    "input": "ebl_core:mv_ship_module",
+    "price": 1,
+    "output": "vsie:basic_vector_thruster",
+    "count": 1,
+    "stock": 6,
+    "level": 2
+  },
+  {
+    "id": "upgrade",
+    "input": "ebl_core:mv_ship_module",
+    "price": 3,
+    "output": "ebl_core:hv_ship_module",
+    "count": 1,
+    "stock": 8,
+    "level": 2
+  },
+  {
+    "id": "shield",
+    "input": "ebl_core:hv_ship_module",
+    "price": 6,
+    "output": "vsie:shield_generator",
+    "count": 1,
+    "stock": 2,
+    "level": 2
+  },
+  {
+    "id": "warp",
+    "input": "ebl_core:iv_ship_module",
+    "price": 6,
+    "output": "vsie:warp_data_chip",
+    "count": 1,
+    "stock": 2,
+    "level": 2
+  }
+]
